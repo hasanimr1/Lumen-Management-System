@@ -1,0 +1,16 @@
+{
+  "name": "lumen-scholars-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Express REST API and JSON persistence store for Lumen Scholars Academy",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^4.21.2",
+    "pg": "^8.23.1"
+  }
+}

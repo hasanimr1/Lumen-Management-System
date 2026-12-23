@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-navy: #061B3F;
+  --color-teal: #0E8F96;
+  --color-gold: #F2B12B;
+  --color-canvas: #F8FAFC;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+    background-color: #EBF1F6;
+    color: #061B3F;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  }
+
+  html.dark body {
+    background-color: #070d19;
+    color: #f1f5f9;
+  }
+}
+
+/*
+ * High-priority dark-mode form, modal, and table guarantees (outside @layer base
+ * so Tailwind utility classes like bg-white / text-[#061B3F] never leave text invisible
+ * on dark surfaces, while preserving crisp dark-on-white inside .print-only-sheet).
+ */
+html.dark input:not([type="checkbox"]):not([type="radio"]),
+html.dark select,
+html.dark textarea {
+  background-color: #0f172a;
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+html.dark select option {
+  background-color: #0f172a;
+  color: #f8fafc;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #64748b;
+}
+
+html.dark [role="dialog"] label {
+  color: #e2e8f0;
+}
+
+html.dark table:not(.print-only-sheet table) thead tr {
+  background-color: rgba(15, 23, 42, 0.78);
+  color: #94a3b8;
+}
+
+html.dark table:not(.print-only-sheet table) tbody tr:hover {
+  background-color: rgba(30, 41, 59, 0.55);
+}
+
+html.dark .border-\[\#E2E8F0\]:not(.print-only-sheet):not(.print-only-sheet *) {
+  border-color: #1e293b;
+}
+
+html.dark .divide-\[\#E2E8F0\]:not(.print-only-sheet *) > :not(:last-child) {
+  border-color: #1e293b;
+}
+
+/* Keep A4 Report Cards & Fee Receipts crisp dark-ink on white paper even in Dark Mode */
+html.dark .print-only-sheet {
+  background-color: #ffffff;
+  color: #061B3F;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Clean A4 Printable Styling for Report Cards & Fee Receipts */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+
+  body,
+  html.dark body {
+    background: #ffffff !important;
+    color: #061B3F !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-sheet,
+  html.dark .print-only-sheet {
+    background: #ffffff !important;
+    color: #061B3F !important;
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+    margin: 0 !important;
+    padding: 24px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  html.dark .print-only-sheet .text-\[\#061B3F\],
+  html.dark .print-only-sheet .text-\[\#0F172A\] {
+    color: #061B3F !important;
+  }
+}

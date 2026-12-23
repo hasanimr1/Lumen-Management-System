@@ -1,0 +1,813 @@
+{
+  "academy": {
+    "name": "Lumen Scholars Academy",
+    "tagline": "Learn with Confidence",
+    "address": "Street 4, Lalkurti, Rawalpindi",
+    "timings": "4:00 PM – 8:00 PM (Mon–Sat)",
+    "principal": "Huma Sultan",
+    "phone": "0300-5501122"
+  },
+  "preferences": {
+    "themePreset": "lumen",
+    "compactMode": false,
+    "showBatchPanel": true,
+    "showFeesPanel": true,
+    "showTestsPanel": true,
+    "darkMode": false
+  },
+  "users": [],
+  "teacherPayments": [
+    {
+      "id": "tpay-1",
+      "teacherId": "tch-1",
+      "month": "November 2026",
+      "amount": 42000,
+      "status": "Paid",
+      "paidDate": "2026-12-01",
+      "method": "Bank Transfer",
+      "notes": "Evening Physics & Board Test Series batches",
+      "createdAt": "2026-12-01T15:00:00.000Z"
+    },
+    {
+      "id": "tpay-2",
+      "teacherId": "tch-1",
+      "month": "December 2026",
+      "amount": 42000,
+      "status": "Pending",
+      "paidDate": null,
+      "method": "Bank Transfer",
+      "notes": "Monthly honorarium (scheduled end of month)",
+      "createdAt": "2026-12-05T15:00:00.000Z"
+    },
+    {
+      "id": "tpay-3",
+      "teacherId": "tch-2",
+      "month": "November 2026",
+      "amount": 36000,
+      "status": "Paid",
+      "paidDate": "2026-12-01",
+      "method": "Bank Transfer",
+      "notes": "Class 10 Science & FSc Chemistry evening sessions",
+      "createdAt": "2026-12-01T15:00:00.000Z"
+    },
+    {
+      "id": "tpay-4",
+      "teacherId": "tch-3",
+      "month": "November 2026",
+      "amount": 32000,
+      "status": "Paid",
+      "paidDate": "2026-12-02",
+      "method": "Cash",
+      "notes": "Junior Foundation (5–8) evening batch",
+      "createdAt": "2026-12-02T15:00:00.000Z"
+    }
+  ],
+  "teachers": [
+    {
+      "id": "tch-1",
+      "name": "Sir Tariq Mahmood",
+      "phone": "0300-5128490",
+      "email": "tariq.mahmood@lumenscholars.pk",
+      "subjects": [
+        "Physics",
+        "Mathematics"
+      ],
+      "status": "Active"
+    },
+    {
+      "id": "tch-2",
+      "name": "Miss Ayesha Siddiqui",
+      "phone": "0333-5482910",
+      "email": "ayesha.siddiqui@lumenscholars.pk",
+      "subjects": [
+        "Chemistry",
+        "Biology"
+      ],
+      "status": "Active"
+    },
+    {
+      "id": "tch-3",
+      "name": "Sir Bilal Ahmed",
+      "phone": "0321-5791034",
+      "email": "bilal.ahmed@lumenscholars.pk",
+      "subjects": [
+        "English",
+        "General Science",
+        "Mathematics"
+      ],
+      "status": "Active"
+    }
+  ],
+  "batches": [
+    {
+      "id": "bat-1",
+      "name": "20th Dec Board Test Series",
+      "classLevel": "Class 9–10",
+      "maxCapacity": 20,
+      "teacherId": "tch-1",
+      "room": "Room A (Hall)",
+      "timing": "5:00 PM – 6:30 PM",
+      "isTestSeries": true
+    },
+    {
+      "id": "bat-2",
+      "name": "Class 10 Science Evening",
+      "classLevel": "Class 10",
+      "maxCapacity": 20,
+      "teacherId": "tch-2",
+      "room": "Room B",
+      "timing": "4:00 PM – 5:30 PM",
+      "isTestSeries": false
+    },
+    {
+      "id": "bat-3",
+      "name": "FSc Pre-Med & Engg (11–12)",
+      "classLevel": "Class 11–12",
+      "maxCapacity": 18,
+      "teacherId": "tch-1",
+      "room": "Room A (Hall)",
+      "timing": "6:30 PM – 8:00 PM",
+      "isTestSeries": false
+    },
+    {
+      "id": "bat-4",
+      "name": "Junior Foundation (5–8)",
+      "classLevel": "Class 5–8",
+      "maxCapacity": 16,
+      "teacherId": "tch-3",
+      "room": "Room C",
+      "timing": "4:00 PM – 5:30 PM",
+      "isTestSeries": false
+    }
+  ],
+  "students": [
+    {
+      "id": "stu-1",
+      "name": "Hamza Raza",
+      "fatherName": "Razaullah Khan",
+      "classGrade": "Class 10",
+      "batchId": "bat-1",
+      "parentWhatsapp": "0300-5142289",
+      "monthlyFee": 5500,
+      "discountPercent": 0,
+      "status": "Active",
+      "admissionDate": "2026-09-01"
+    },
+    {
+      "id": "stu-2",
+      "name": "Ayesha Noor",
+      "fatherName": "Noor Muhammad",
+      "classGrade": "Class 10",
+      "batchId": "bat-1",
+      "parentWhatsapp": "0333-5219804",
+      "monthlyFee": 5500,
+      "discountPercent": 10,
+      "status": "Active",
+      "admissionDate": "2026-09-05"
+    },
+    {
+      "id": "stu-3",
+      "name": "Zainab Tariq",
+      "fatherName": "Tariq Javed",
+      "classGrade": "Class 9",
+      "batchId": "bat-1",
+      "parentWhatsapp": "0321-5534012",
+      "monthlyFee": 5000,
+      "discountPercent": 0,
+      "status": "Active",
+      "admissionDate": "2026-10-02"
+    },
+    {
+      "id": "stu-4",
+      "name": "Saad Mansoor",
+      "fatherName": "Mansoor Elahi",
+      "classGrade": "Class 10",
+      "batchId": "bat-2",
+      "parentWhatsapp": "0312-5809431",
+      "monthlyFee": 5500,
+      "discountPercent": 15,
+      "status": "Active",
+      "admissionDate": "2026-08-18"
+    },
+    {
+      "id": "stu-5",
+      "name": "Mariam Farooq",
+      "fatherName": "Farooq Azam",
+      "classGrade": "Class 10",
+      "batchId": "bat-2",
+      "parentWhatsapp": "0301-5678823",
+      "monthlyFee": 5500,
+      "discountPercent": 0,
+      "status": "Active",
+      "admissionDate": "2026-09-12"
+    },
+    {
+      "id": "stu-6",
+      "name": "Usman Ghani",
+      "fatherName": "Ghani ur Rehman",
+      "classGrade": "Class 10",
+      "batchId": "bat-2",
+      "parentWhatsapp": "0334-5920145",
+      "monthlyFee": 5500,
+      "discountPercent": 0,
+      "status": "Active",
+      "admissionDate": "2026-10-10"
+    },
+    {
+      "id": "stu-7",
+      "name": "Hira Waqar",
+      "fatherName": "Waqar Younis",
+      "classGrade": "Class 12",
+      "batchId": "bat-3",
+      "parentWhatsapp": "0300-5887412",
+      "monthlyFee": 7000,
+      "discountPercent": 10,
+      "status": "Active",
+      "admissionDate": "2026-08-25"
+    },
+    {
+      "id": "stu-8",
+      "name": "Daniyal Malik",
+      "fatherName": "Malik Pervez",
+      "classGrade": "Class 11",
+      "batchId": "bat-3",
+      "parentWhatsapp": "0345-5112098",
+      "monthlyFee": 6500,
+      "discountPercent": 0,
+      "status": "Active",
+      "admissionDate": "2026-09-15"
+    },
+    {
+      "id": "stu-9",
+      "name": "Rayyan Qureshi",
+      "fatherName": "Salman Qureshi",
+      "classGrade": "Class 7",
+      "batchId": "bat-4",
+      "parentWhatsapp": "0322-5440917",
+      "monthlyFee": 4000,
+      "discountPercent": 20,
+      "status": "Active",
+      "admissionDate": "2026-10-01"
+    },
+    {
+      "id": "stu-10",
+      "name": "Eman Shahzad",
+      "fatherName": "Shahzad Kiyani",
+      "classGrade": "Class 8",
+      "batchId": "bat-4",
+      "parentWhatsapp": "0331-5623340",
+      "monthlyFee": 4200,
+      "discountPercent": 0,
+      "status": "Active",
+      "admissionDate": "2026-11-01"
+    },
+    {
+      "id": "stu-11",
+      "name": "Abdullah Nadeem",
+      "fatherName": "Nadeem Akhtar",
+      "classGrade": "Class 9",
+      "batchId": "bat-1",
+      "parentWhatsapp": "0302-5714490",
+      "monthlyFee": 5000,
+      "discountPercent": 0,
+      "status": "3-Day Demo",
+      "admissionDate": "2026-12-06",
+      "demoId": "demo-1"
+    },
+    {
+      "id": "stu-12",
+      "name": "Fatima Zahra",
+      "fatherName": "Asif Mehmood",
+      "classGrade": "Class 6",
+      "batchId": "bat-4",
+      "parentWhatsapp": "0335-5190876",
+      "monthlyFee": 4000,
+      "discountPercent": 0,
+      "status": "3-Day Demo",
+      "admissionDate": "2026-12-05",
+      "demoId": "demo-2"
+    }
+  ],
+  "demos": [
+    {
+      "id": "demo-1",
+      "studentName": "Abdullah Nadeem",
+      "fatherName": "Nadeem Akhtar",
+      "parentWhatsapp": "0302-5714490",
+      "classGrade": "Class 9",
+      "demoStartDate": "2026-12-06",
+      "notes": "Interested in 20th Dec Board Test Series & Physics evening tuition.",
+      "status": "In Demo",
+      "convertedStudentId": "stu-11"
+    },
+    {
+      "id": "demo-2",
+      "studentName": "Fatima Zahra",
+      "fatherName": "Asif Mehmood",
+      "parentWhatsapp": "0335-5190876",
+      "classGrade": "Class 6",
+      "demoStartDate": "2026-12-05",
+      "notes": "Needs extra attention in Mathematics and English grammar.",
+      "status": "In Demo",
+      "convertedStudentId": "stu-12"
+    },
+    {
+      "id": "demo-3",
+      "studentName": "Bilal Haider",
+      "fatherName": "Haider Ali",
+      "parentWhatsapp": "0315-5048821",
+      "classGrade": "Class 11",
+      "demoStartDate": "2026-12-07",
+      "notes": "Walk-in inquiry from Lalkurti; starting FSc Part I Physics trial today.",
+      "status": "In Demo",
+      "convertedStudentId": null
+    },
+    {
+      "id": "demo-4",
+      "studentName": "Eman Shahzad",
+      "fatherName": "Shahzad Kiyani",
+      "parentWhatsapp": "0331-5623340",
+      "classGrade": "Class 8",
+      "demoStartDate": "2026-10-28",
+      "notes": "Completed 3-day demo in Junior Foundation and enrolled.",
+      "status": "Converted",
+      "convertedStudentId": "stu-10"
+    }
+  ],
+  "schedules": [
+    {
+      "id": "sch-1",
+      "batchId": "bat-4",
+      "subject": "English & Science",
+      "teacherId": "tch-3",
+      "day": "Monday",
+      "startTime": "16:00",
+      "endTime": "17:30",
+      "room": "Room C"
+    },
+    {
+      "id": "sch-2",
+      "batchId": "bat-2",
+      "subject": "Chemistry",
+      "teacherId": "tch-2",
+      "day": "Monday",
+      "startTime": "16:00",
+      "endTime": "17:30",
+      "room": "Room B"
+    },
+    {
+      "id": "sch-3",
+      "batchId": "bat-1",
+      "subject": "Physics (Board Prep)",
+      "teacherId": "tch-1",
+      "day": "Monday",
+      "startTime": "17:00",
+      "endTime": "18:30",
+      "room": "Room A (Hall)"
+    },
+    {
+      "id": "sch-4",
+      "batchId": "bat-3",
+      "subject": "FSc Physics",
+      "teacherId": "tch-1",
+      "day": "Monday",
+      "startTime": "18:30",
+      "endTime": "20:00",
+      "room": "Room A (Hall)"
+    },
+    {
+      "id": "sch-5",
+      "batchId": "bat-4",
+      "subject": "Mathematics",
+      "teacherId": "tch-3",
+      "day": "Tuesday",
+      "startTime": "16:00",
+      "endTime": "17:30",
+      "room": "Room C"
+    },
+    {
+      "id": "sch-6",
+      "batchId": "bat-2",
+      "subject": "Biology",
+      "teacherId": "tch-2",
+      "day": "Tuesday",
+      "startTime": "16:00",
+      "endTime": "17:30",
+      "room": "Room B"
+    },
+    {
+      "id": "sch-7",
+      "batchId": "bat-1",
+      "subject": "Mathematics (Board Prep)",
+      "teacherId": "tch-1",
+      "day": "Tuesday",
+      "startTime": "17:00",
+      "endTime": "18:30",
+      "room": "Room A (Hall)"
+    },
+    {
+      "id": "sch-8",
+      "batchId": "bat-3",
+      "subject": "FSc Chemistry",
+      "teacherId": "tch-2",
+      "day": "Tuesday",
+      "startTime": "18:30",
+      "endTime": "20:00",
+      "room": "Room B"
+    },
+    {
+      "id": "sch-9",
+      "batchId": "bat-4",
+      "subject": "General Science",
+      "teacherId": "tch-3",
+      "day": "Wednesday",
+      "startTime": "16:00",
+      "endTime": "17:30",
+      "room": "Room C"
+    },
+    {
+      "id": "sch-10",
+      "batchId": "bat-2",
+      "subject": "Chemistry",
+      "teacherId": "tch-2",
+      "day": "Wednesday",
+      "startTime": "16:00",
+      "endTime": "17:30",
+      "room": "Room B"
+    },
+    {
+      "id": "sch-11",
+      "batchId": "bat-1",
+      "subject": "Physics Numericals",
+      "teacherId": "tch-1",
+      "day": "Wednesday",
+      "startTime": "17:00",
+      "endTime": "18:30",
+      "room": "Room A (Hall)"
+    },
+    {
+      "id": "sch-12",
+      "batchId": "bat-3",
+      "subject": "FSc Mathematics",
+      "teacherId": "tch-1",
+      "day": "Wednesday",
+      "startTime": "18:30",
+      "endTime": "20:00",
+      "room": "Room A (Hall)"
+    },
+    {
+      "id": "sch-13",
+      "batchId": "bat-4",
+      "subject": "English Grammar",
+      "teacherId": "tch-3",
+      "day": "Thursday",
+      "startTime": "16:00",
+      "endTime": "17:30",
+      "room": "Room C"
+    },
+    {
+      "id": "sch-14",
+      "batchId": "bat-2",
+      "subject": "Biology",
+      "teacherId": "tch-2",
+      "day": "Thursday",
+      "startTime": "16:00",
+      "endTime": "17:30",
+      "room": "Room B"
+    },
+    {
+      "id": "sch-15",
+      "batchId": "bat-1",
+      "subject": "Mathematics Revision",
+      "teacherId": "tch-1",
+      "day": "Thursday",
+      "startTime": "17:00",
+      "endTime": "18:30",
+      "room": "Room A (Hall)"
+    },
+    {
+      "id": "sch-16",
+      "batchId": "bat-3",
+      "subject": "FSc Physics Lab & Theory",
+      "teacherId": "tch-1",
+      "day": "Friday",
+      "startTime": "18:30",
+      "endTime": "20:00",
+      "room": "Room A (Hall)"
+    },
+    {
+      "id": "sch-17",
+      "batchId": "bat-1",
+      "subject": "Weekly Assessment & Review",
+      "teacherId": "tch-1",
+      "day": "Saturday",
+      "startTime": "17:00",
+      "endTime": "18:30",
+      "room": "Room A (Hall)"
+    },
+    {
+      "id": "sch-18",
+      "batchId": "bat-2",
+      "subject": "Weekly Science Test",
+      "teacherId": "tch-2",
+      "day": "Saturday",
+      "startTime": "16:00",
+      "endTime": "17:30",
+      "room": "Room B"
+    }
+  ],
+  "attendance": [
+    {
+      "id": "att-1",
+      "date": "2026-12-07",
+      "batchId": "bat-1",
+      "studentId": "stu-1",
+      "status": "Present"
+    },
+    {
+      "id": "att-2",
+      "date": "2026-12-07",
+      "batchId": "bat-1",
+      "studentId": "stu-2",
+      "status": "Present"
+    },
+    {
+      "id": "att-3",
+      "date": "2026-12-07",
+      "batchId": "bat-1",
+      "studentId": "stu-3",
+      "status": "Absent"
+    },
+    {
+      "id": "att-4",
+      "date": "2026-12-07",
+      "batchId": "bat-1",
+      "studentId": "stu-11",
+      "status": "Present"
+    },
+    {
+      "id": "att-5",
+      "date": "2026-12-07",
+      "batchId": "bat-2",
+      "studentId": "stu-4",
+      "status": "Present"
+    },
+    {
+      "id": "att-6",
+      "date": "2026-12-07",
+      "batchId": "bat-2",
+      "studentId": "stu-5",
+      "status": "Present"
+    },
+    {
+      "id": "att-7",
+      "date": "2026-12-07",
+      "batchId": "bat-2",
+      "studentId": "stu-6",
+      "status": "Present"
+    },
+    {
+      "id": "att-8",
+      "date": "2026-12-05",
+      "batchId": "bat-1",
+      "studentId": "stu-1",
+      "status": "Present"
+    },
+    {
+      "id": "att-9",
+      "date": "2026-12-05",
+      "batchId": "bat-1",
+      "studentId": "stu-2",
+      "status": "Present"
+    },
+    {
+      "id": "att-10",
+      "date": "2026-12-05",
+      "batchId": "bat-1",
+      "studentId": "stu-3",
+      "status": "Present"
+    },
+    {
+      "id": "att-11",
+      "date": "2026-12-05",
+      "batchId": "bat-2",
+      "studentId": "stu-4",
+      "status": "Present"
+    },
+    {
+      "id": "att-12",
+      "date": "2026-12-05",
+      "batchId": "bat-2",
+      "studentId": "stu-5",
+      "status": "Leave"
+    },
+    {
+      "id": "att-13",
+      "date": "2026-12-05",
+      "batchId": "bat-2",
+      "studentId": "stu-6",
+      "status": "Present"
+    },
+    {
+      "id": "att-14",
+      "date": "2026-12-05",
+      "batchId": "bat-3",
+      "studentId": "stu-7",
+      "status": "Present"
+    },
+    {
+      "id": "att-15",
+      "date": "2026-12-05",
+      "batchId": "bat-3",
+      "studentId": "stu-8",
+      "status": "Present"
+    },
+    {
+      "id": "att-16",
+      "date": "2026-12-05",
+      "batchId": "bat-4",
+      "studentId": "stu-9",
+      "status": "Present"
+    },
+    {
+      "id": "att-17",
+      "date": "2026-12-05",
+      "batchId": "bat-4",
+      "studentId": "stu-10",
+      "status": "Present"
+    }
+  ],
+  "fees": [
+    {
+      "id": "fee-1",
+      "studentId": "stu-1",
+      "month": "December 2026",
+      "monthlyFee": 5500,
+      "discountPercent": 0,
+      "netPayable": 5500,
+      "status": "Paid",
+      "paidDate": "2026-12-02",
+      "receiptNo": "LSA-202612-001"
+    },
+    {
+      "id": "fee-2",
+      "studentId": "stu-2",
+      "month": "December 2026",
+      "monthlyFee": 5500,
+      "discountPercent": 10,
+      "netPayable": 4950,
+      "status": "Paid",
+      "paidDate": "2026-12-03",
+      "receiptNo": "LSA-202612-002"
+    },
+    {
+      "id": "fee-3",
+      "studentId": "stu-3",
+      "month": "December 2026",
+      "monthlyFee": 5000,
+      "discountPercent": 0,
+      "netPayable": 5000,
+      "status": "Unpaid",
+      "paidDate": null,
+      "receiptNo": null
+    },
+    {
+      "id": "fee-4",
+      "studentId": "stu-4",
+      "month": "December 2026",
+      "monthlyFee": 5500,
+      "discountPercent": 15,
+      "netPayable": 4675,
+      "status": "Paid",
+      "paidDate": "2026-12-04",
+      "receiptNo": "LSA-202612-003"
+    },
+    {
+      "id": "fee-5",
+      "studentId": "stu-5",
+      "month": "December 2026",
+      "monthlyFee": 5500,
+      "discountPercent": 0,
+      "netPayable": 5500,
+      "status": "Unpaid",
+      "paidDate": null,
+      "receiptNo": null
+    },
+    {
+      "id": "fee-6",
+      "studentId": "stu-6",
+      "month": "December 2026",
+      "monthlyFee": 5500,
+      "discountPercent": 0,
+      "netPayable": 5500,
+      "status": "Paid",
+      "paidDate": "2026-12-05",
+      "receiptNo": "LSA-202612-004"
+    },
+    {
+      "id": "fee-7",
+      "studentId": "stu-7",
+      "month": "December 2026",
+      "monthlyFee": 7000,
+      "discountPercent": 10,
+      "netPayable": 6300,
+      "status": "Paid",
+      "paidDate": "2026-12-01",
+      "receiptNo": "LSA-202612-005"
+    },
+    {
+      "id": "fee-8",
+      "studentId": "stu-8",
+      "month": "December 2026",
+      "monthlyFee": 6500,
+      "discountPercent": 0,
+      "netPayable": 6500,
+      "status": "Unpaid",
+      "paidDate": null,
+      "receiptNo": null
+    },
+    {
+      "id": "fee-9",
+      "studentId": "stu-9",
+      "month": "December 2026",
+      "monthlyFee": 4000,
+      "discountPercent": 20,
+      "netPayable": 3200,
+      "status": "Paid",
+      "paidDate": "2026-12-04",
+      "receiptNo": "LSA-202612-006"
+    },
+    {
+      "id": "fee-10",
+      "studentId": "stu-10",
+      "month": "December 2026",
+      "monthlyFee": 4200,
+      "discountPercent": 0,
+      "netPayable": 4200,
+      "status": "Unpaid",
+      "paidDate": null,
+      "receiptNo": null
+    }
+  ],
+  "tests": [
+    {
+      "id": "test-1",
+      "title": "Physics Ch 1 & Kinematics Weekly Test",
+      "batchId": "bat-1",
+      "subject": "Physics",
+      "date": "2026-12-05",
+      "totalMarks": 50,
+      "marks": [
+        {
+          "studentId": "stu-1",
+          "obtainedMarks": 45,
+          "remarks": "Excellent numerical accuracy and clear derivations."
+        },
+        {
+          "studentId": "stu-2",
+          "obtainedMarks": 42,
+          "remarks": "Strong conceptual grip; review unit conversions."
+        },
+        {
+          "studentId": "stu-3",
+          "obtainedMarks": 37,
+          "remarks": "Steady progress; practice graph interpretation questions."
+        }
+      ]
+    },
+    {
+      "id": "test-2",
+      "title": "Organic Chemistry Weekly Quiz",
+      "batchId": "bat-2",
+      "subject": "Chemistry",
+      "date": "2026-12-04",
+      "totalMarks": 40,
+      "marks": [
+        {
+          "studentId": "stu-4",
+          "obtainedMarks": 36,
+          "remarks": "Well-balanced chemical equations and neat presentation."
+        },
+        {
+          "studentId": "stu-5",
+          "obtainedMarks": 31,
+          "remarks": "Good effort; revise functional group nomenclature."
+        },
+        {
+          "studentId": "stu-6",
+          "obtainedMarks": 34,
+          "remarks": "Consistent weekly performance."
+        }
+      ]
+    },
+    {
+      "id": "test-3",
+      "title": "20th Dec Board Test Series — Mock 01 (Mathematics)",
+      "batchId": "bat-1",
+      "subject": "Mathematics",
+      "date": "2026-12-20",
+      "totalMarks": 75,
+      "marks": []
+    }
+  ]
+}
