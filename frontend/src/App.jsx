@@ -5,6 +5,7 @@ import { Topbar } from './components/layout/Topbar';
 import { PageContainer } from './components/layout/PageContainer';
 import { CustomizeModal } from './components/ui/CustomizeModal';
 import { ExportCenterModal } from './components/ui/ExportCenterModal';
+import { AccountModal } from './components/ui/AccountModal';
 import { getThemePreset } from './utils/moduleTheme';
 import { initLiveSync } from './utils/liveSync';
 import {
@@ -45,6 +46,7 @@ function AppShell() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [customizeOpen, setCustomizeOpen] = useState(false);
   const [exportOpen, setExportOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
 
   const allowedPages = useMemo(
     () => new Set(canManageAcademy ? ADMIN_PAGES : TEACHER_PAGES),
@@ -63,6 +65,7 @@ function AppShell() {
     setNavStack(createNavStack(defaultHomePage));
     setCustomizeOpen(false);
     setExportOpen(false);
+    setAccountOpen(false);
     setMobileMenuOpen(false);
   }, [user?.id, defaultHomePage]);
 
@@ -128,6 +131,7 @@ function AppShell() {
         onNavigate={navigateTo}
         onOpenCustomize={() => canManageAcademy && setCustomizeOpen(true)}
         onOpenExport={() => canManageAcademy && setExportOpen(true)}
+        onOpenAccount={() => setAccountOpen(true)}
         onOpenMobileMenu={() => setMobileMenuOpen(true)}
       />
 
@@ -148,6 +152,8 @@ function AppShell() {
         {activePage === 'reports' && canManageAcademy && <ReportCards />}
         {activePage === 'my-pay' && <MyPayHistory />}
       </PageContainer>
+
+      <AccountModal isOpen={accountOpen} onClose={() => setAccountOpen(false)} />
 
       {canManageAcademy && (
         <>

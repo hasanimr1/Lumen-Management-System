@@ -109,3 +109,15 @@ export function getLocalDateString(date = new Date()) {
   const day = String(date.getDate()).padStart(2, '0');
   return `${year}-${month}-${day}`;
 }
+
+/**
+ * Return current billing month label (e.g. "December 2026").
+ * @param {Date} [date]
+ * @returns {string}
+ */
+export function getCurrentBillingMonth(date = new Date()) {
+  return date.toLocaleDateString('en-US', {
+    month: 'long',
+    year: 'numeric',
+  });
+}

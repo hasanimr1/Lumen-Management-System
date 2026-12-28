@@ -6,6 +6,7 @@ import {
   Moon,
   Sun,
   LogOut,
+  KeyRound,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { getThemePreset } from '../../utils/moduleTheme';
@@ -25,6 +26,7 @@ export function Topbar({
   onNavigate,
   onOpenCustomize,
   onOpenExport,
+  onOpenAccount,
   onOpenMobileMenu,
 }) {
   const { academy, preferences, toggleDarkMode, user, role, canManageAcademy, logout } = useAuth();
@@ -142,6 +144,18 @@ export function Topbar({
               className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/95 dark:bg-[#0F172A] border border-white dark:border-slate-700 shadow-sm hover:shadow flex items-center justify-center text-[#0F172A] dark:text-white hover:bg-amber-50 dark:hover:bg-slate-800 transition-all cursor-pointer"
             >
               <SlidersHorizontal className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+            </button>
+          )}
+
+          {user && (
+            <button
+              type="button"
+              onClick={onOpenAccount}
+              title="Account & Passwords"
+              aria-label="Account & Passwords"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/95 dark:bg-[#0F172A] border border-white dark:border-slate-700 shadow-sm hover:shadow flex items-center justify-center text-[#0F172A] dark:text-white hover:bg-teal-50 dark:hover:bg-slate-800 transition-all cursor-pointer"
+            >
+              <KeyRound className="w-4 h-4 text-[#0E8F96] dark:text-teal-400" />
             </button>
           )}
 

@@ -63,19 +63,12 @@ router.get('/', (req, res) => {
     ? attendance.filter((a) => relevantBatchIds.has(a.batchId))
     : attendance;
 
-  let todayAttendance = scopedAttendance.filter((a) => a.date === targetDate);
-  let attendanceDateLabel = targetDate;
-  if (todayAttendance.length === 0 && scopedAttendance.length > 0) {
-    const latestDate = scopedAttendance
-      .map((a) => a.date)
-      .sort()
-      .reverse()[0];
-    todayAttendance = scopedAttendance.filter((a) => a.date === latestDate);
-    attendanceDateLabel = latestDate;
-  }
+  const todayAttendance = scopedAttendance.filter((a) => a.date === targetDate);
+  const attendanceDateLabel = targetDate;
   const attendanceStats = calculateAttendanceStats(todayAttendance);
 
-  const unpaidFeesRaw = fees.filter((f) => f.status === 'Unpaid');
+  const studentIds = new Set(students.map((s) => s.id));
+  const unpaidFeesRaw = fees.filter((f) => f.status === 'Unpaid' && studentIds.has(f.studentId));
   const pendingFeesTotal = unpaidFeesRaw.reduce((sum, f) => sum + (Number(f.netPayable) || 0), 0);
   const unpaidFees = unpaidFeesRaw.slice(0, 5).map((fee) => {
     const stu = students.find((s) => s.id === fee.studentId);
@@ -148,7 +141,7 @@ router.get('/', (req, res) => {
       };
     });
 
-  const paidFeesRaw = fees.filter((f) => f.status === 'Paid');
+  const paidFeesRaw = fees.filter((f) => f.status === 'Paid' && studentIds.has(f.studentId));
   const collectedFeesTotal = paidFeesRaw.reduce((sum, f) => sum + (Number(f.netPayable) || 0), 0);
 
   // Build real batch-wise fee & attendance series for the dashboard spline chart
@@ -281,8 +274,8 @@ router.get('/', (req, res) => {
       unpaidFeesCount: unpaidFeesRaw.length,
       paidFeesCount: paidFeesRaw.length,
       upcomingTestSeriesTitle:
-        upcomingTests[0]?.title || testSeriesBatch?.name || '20th Dec Board Test Series',
-      upcomingTestDate: upcomingTests[0]?.date || '2026-12-20',
+        upcomingTests[0]?.title || testSeriesBatch?.name || 'No Upcoming Tests',
+      upcomingTestDate: upcomingTests[0]?.date || '',
       upcomingTestsCount: upcomingTests.length,
     },
     todayClasses,

@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { db } from '../store/db.js';
 import { getLocalDateString } from '../utils/calculations.js';
+import { ensureCurrentMonthFeeForStudent } from './students.js';
 
 const router = Router();
 
@@ -126,6 +127,8 @@ router.post('/:id/convert', (req, res) => {
       'stu'
     );
   }
+
+  ensureCurrentMonthFeeForStudent(student);
 
   const updatedDemo = db.update('demos', demo.id, {
     status: 'Converted',

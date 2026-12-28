@@ -241,4 +241,62 @@ router.patch('/preferences', requireAuth, (req, res) => {
   });
 });
 
+/**
+ * PATCH /api/auth/password
+ * Allow any authenticated user to update their own password.
+ */
+router.patch('/password', requireAuth, (req, res) => {
+  const { currentPassword, newPassword, confirmPassword } = req.body || {};
+  const user = db.getById('users', req.user.id);
+  if (!user) {
+    return res.status(404).json({ error: 'User account not found.' });
+  }
+  if (!currentPassword || !verifyPassword(String(currentPassword), user.passwordHash)) {
+    return res.status(401).json({ error: 'Current password is incorrect.' });
+  }
+  const plainNew = String(newPassword || '');
+  if (plainNew.length < 6) {
+    return res.status(400).json({ error: 'New password must be at least 6 characters.' });
+  }
+  if (confirmPassword !== undefined && plainNew !== String(confirmPassword)) {
+    return res.status(400).json({ error: 'New passwords do not match.' });
+  }
+
+  db.update('users', user.id, { passwordHash: hashPassword(plainNew) });
+  return res.json({ updated: true });
+});
+
+/**
+ * GET /api/auth/users
+ * Admin-only: list all user accounts (sanitized) for password management.
+ */
+router.get('/users', requireAuth, (req, res) => {
+  if (req.user.role !== ROLES.ADMIN) {
+    return res.status(403).json({ error: 'Only Admin accounts can manage other users.' });
+  }
+  const users = db.getAll('users').map((u) => sanitizeUser(u));
+  return res.json({ users });
+});
+
+/**
+ * PATCH /api/auth/users/:id/password
+ * Admin-only: reset or change any user's password.
+ */
+router.patch('/users/:id/password', requireAuth, (req, res) => {
+  if (req.user.role !== ROLES.ADMIN) {
+    return res.status(403).json({ error: 'Only Admin accounts can edit other users\' passwords.' });
+  }
+  const target = db.getById('users', req.params.id);
+  if (!target) {
+    return res.status(404).json({ error: 'User account not found.' });
+  }
+  const plainNew = String(req.body?.newPassword || '');
+  if (plainNew.length < 6) {
+    return res.status(400).json({ error: 'New password must be at least 6 characters.' });
+  }
+
+  db.update('users', target.id, { passwordHash: hashPassword(plainNew) });
+  return res.json({ updated: true, user: sanitizeUser(target) });
+});
+
 export default router;

@@ -1,9 +1,51 @@
 import { Router } from 'express';
 import { db } from '../store/db.js';
-import { getBatchOccupancy, getLocalDateString } from '../utils/calculations.js';
+import {
+  calculateNetFee,
+  getBatchOccupancy,
+  getCurrentBillingMonth,
+  getLocalDateString,
+} from '../utils/calculations.js';
 import { isStaffManagerRole, requireAdminOrPrincipal } from '../middleware/auth.js';
 
 const router = Router();
+
+export function ensureCurrentMonthFeeForStudent(student) {
+  if (!student || student.status !== 'Active') return null;
+  const month = getCurrentBillingMonth();
+  const existing = db
+    .getAll('fees')
+    .find((f) => f.studentId === student.id && f.month === month);
+  const monthlyFee = Number(student.monthlyFee) || 0;
+  const discountPercent = Math.min(100, Math.max(0, Number(student.discountPercent) || 0));
+  const netPayable = calculateNetFee(monthlyFee, discountPercent);
+
+  if (existing) {
+    if (existing.status === 'Unpaid') {
+      return db.update('fees', existing.id, {
+        monthlyFee,
+        discountPercent,
+        netPayable,
+      });
+    }
+    return existing;
+  }
+
+  return db.create(
+    'fees',
+    {
+      studentId: student.id,
+      month,
+      monthlyFee,
+      discountPercent,
+      netPayable,
+      status: 'Unpaid',
+      paidDate: null,
+      receiptNo: null,
+    },
+    'fee'
+  );
+}
 
 /**
  * GET /api/students
@@ -96,6 +138,8 @@ router.post('/', requireAdminOrPrincipal, (req, res) => {
     'stu'
   );
 
+  ensureCurrentMonthFeeForStudent(student);
+
   return res.status(201).json({ student });
 });
 
@@ -125,6 +169,8 @@ router.put('/:id', requireAdminOrPrincipal, (req, res) => {
     status: req.body.status ?? existing.status,
   });
 
+  ensureCurrentMonthFeeForStudent(updated);
+
   return res.json({ student: updated });
 });
 
@@ -132,10 +178,42 @@ router.put('/:id', requireAdminOrPrincipal, (req, res) => {
  * DELETE /api/students/:id
  */
 router.delete('/:id', requireAdminOrPrincipal, (req, res) => {
-  const removed = db.remove('students', req.params.id);
+  const { id } = req.params;
+  const removed = db.remove('students', id);
   if (!removed) {
     return res.status(404).json({ error: 'Student not found.' });
   }
+
+  let changed = false;
+  if (Array.isArray(db.data.fees)) {
+    const nextFees = db.data.fees.filter((f) => f.studentId !== id);
+    if (nextFees.length !== db.data.fees.length) {
+      db.data.fees = nextFees;
+      changed = true;
+    }
+  }
+  if (Array.isArray(db.data.attendance)) {
+    const nextAtt = db.data.attendance.filter((a) => a.studentId !== id);
+    if (nextAtt.length !== db.data.attendance.length) {
+      db.data.attendance = nextAtt;
+      changed = true;
+    }
+  }
+  if (Array.isArray(db.data.tests)) {
+    for (const t of db.data.tests) {
+      if (Array.isArray(t.marks)) {
+        const nextMarks = t.marks.filter((m) => m.studentId !== id);
+        if (nextMarks.length !== t.marks.length) {
+          t.marks = nextMarks;
+          changed = true;
+        }
+      }
+    }
+  }
+  if (changed) {
+    db.persist();
+  }
+
   return res.json({ deleted: removed });
 });
 

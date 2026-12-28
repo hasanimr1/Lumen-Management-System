@@ -22,7 +22,13 @@ export function Attendance() {
   const { canManageAcademy } = useAuth();
   const [batches, setBatches] = useState([]);
   const [batchId, setBatchId] = useState('');
-  const [date, setDate] = useState(() => new Date().toISOString().slice(0, 10));
+  const [date, setDate] = useState(() => {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  });
   const [records, setRecords] = useState([]);
   const [alreadySaved, setAlreadySaved] = useState(false);
   const [loading, setLoading] = useState(true);
