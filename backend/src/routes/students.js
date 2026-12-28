@@ -100,6 +100,8 @@ router.get('/', (req, res) => {
   });
 });
 
+const VALID_STUDENT_STATUSES = new Set(['Active', '3-Day Demo', 'Inactive']);
+
 /**
  * POST /api/students
  * Add a new student.
@@ -116,23 +118,32 @@ router.post('/', requireAdminOrPrincipal, (req, res) => {
     status,
   } = req.body || {};
 
-  if (!name || !classGrade || !batchId || !parentWhatsapp) {
+  const trimmedName = String(name || '').trim();
+  const trimmedClass = String(classGrade || '').trim();
+  const trimmedWhatsapp = String(parentWhatsapp || '').trim();
+
+  if (!trimmedName || !trimmedClass || !batchId || !trimmedWhatsapp) {
     return res.status(400).json({
       error: 'Student Name, Class, Batch, and Parent WhatsApp are required.',
     });
   }
 
+  const parsedFee =
+    monthlyFee !== undefined && monthlyFee !== '' && Number.isFinite(Number(monthlyFee))
+      ? Math.max(0, Number(monthlyFee))
+      : 5000;
+
   const student = db.create(
     'students',
     {
-      name: String(name).trim(),
+      name: trimmedName,
       fatherName: String(fatherName || '').trim(),
-      classGrade: String(classGrade).trim(),
-      batchId,
-      parentWhatsapp: String(parentWhatsapp).trim(),
-      monthlyFee: Number(monthlyFee) || 5000,
+      classGrade: trimmedClass,
+      batchId: String(batchId).trim(),
+      parentWhatsapp: trimmedWhatsapp,
+      monthlyFee: parsedFee,
       discountPercent: Math.min(100, Math.max(0, Number(discountPercent) || 0)),
-      status: status || 'Active',
+      status: VALID_STUDENT_STATUSES.has(status) ? status : 'Active',
       admissionDate: getLocalDateString(),
     },
     'stu'
@@ -155,18 +166,20 @@ router.put('/:id', requireAdminOrPrincipal, (req, res) => {
   }
 
   const updated = db.update('students', id, {
-    name: req.body.name ?? existing.name,
-    fatherName: req.body.fatherName ?? existing.fatherName,
-    classGrade: req.body.classGrade ?? existing.classGrade,
-    batchId: req.body.batchId ?? existing.batchId,
-    parentWhatsapp: req.body.parentWhatsapp ?? existing.parentWhatsapp,
+    name: req.body.name !== undefined ? String(req.body.name).trim() || existing.name : existing.name,
+    fatherName: req.body.fatherName !== undefined ? String(req.body.fatherName).trim() : existing.fatherName,
+    classGrade: req.body.classGrade !== undefined ? String(req.body.classGrade).trim() || existing.classGrade : existing.classGrade,
+    batchId: req.body.batchId !== undefined ? String(req.body.batchId).trim() : existing.batchId,
+    parentWhatsapp: req.body.parentWhatsapp !== undefined ? String(req.body.parentWhatsapp).trim() || existing.parentWhatsapp : existing.parentWhatsapp,
     monthlyFee:
-      req.body.monthlyFee !== undefined ? Number(req.body.monthlyFee) : existing.monthlyFee,
+      req.body.monthlyFee !== undefined && Number.isFinite(Number(req.body.monthlyFee))
+        ? Math.max(0, Number(req.body.monthlyFee))
+        : existing.monthlyFee,
     discountPercent:
       req.body.discountPercent !== undefined
         ? Math.min(100, Math.max(0, Number(req.body.discountPercent) || 0))
         : existing.discountPercent,
-    status: req.body.status ?? existing.status,
+    status: VALID_STUDENT_STATUSES.has(req.body.status) ? req.body.status : existing.status,
   });
 
   ensureCurrentMonthFeeForStudent(updated);

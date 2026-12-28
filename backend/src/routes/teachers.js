@@ -21,30 +21,36 @@ router.get('/', (_req, res) => {
   res.json({ teachers: enriched });
 });
 
+const VALID_TEACHER_STATUSES = new Set(['Active', 'Inactive']);
+
 /**
  * POST /api/teachers
  */
 router.post('/', (req, res) => {
   const { name, phone, email, subjects, status } = req.body || {};
-  if (!name || !phone) {
+  const trimmedName = String(name || '').trim();
+  const trimmedPhone = String(phone || '').trim();
+  if (!trimmedName || !trimmedPhone) {
     return res.status(400).json({ error: 'Teacher Name and Phone are required.' });
   }
 
   const normalizedSubjects = Array.isArray(subjects)
-    ? subjects
+    ? subjects.map((s) => String(s).trim()).filter(Boolean)
     : String(subjects || '')
         .split(',')
         .map((s) => s.trim())
         .filter(Boolean);
 
+  const normalizedStatus = VALID_TEACHER_STATUSES.has(status) ? status : 'Active';
+
   const teacher = db.create(
     'teachers',
     {
-      name: String(name).trim(),
-      phone: String(phone).trim(),
+      name: trimmedName,
+      phone: trimmedPhone,
       email: String(email || '').trim(),
       subjects: normalizedSubjects,
-      status: status || 'Active',
+      status: normalizedStatus,
     },
     'tch'
   );
@@ -73,11 +79,11 @@ router.put('/:id', (req, res) => {
   }
 
   const updated = db.update('teachers', id, {
-    name: req.body.name ?? existing.name,
-    phone: req.body.phone ?? existing.phone,
-    email: req.body.email ?? existing.email,
+    name: req.body.name !== undefined ? String(req.body.name).trim() || existing.name : existing.name,
+    phone: req.body.phone !== undefined ? String(req.body.phone).trim() || existing.phone : existing.phone,
+    email: req.body.email !== undefined ? String(req.body.email).trim() : existing.email,
     subjects: normalizedSubjects,
-    status: req.body.status ?? existing.status,
+    status: VALID_TEACHER_STATUSES.has(req.body.status) ? req.body.status : existing.status,
   });
 
   return res.json({ teacher: updated });

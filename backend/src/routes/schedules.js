@@ -78,13 +78,13 @@ router.put('/:id', (req, res) => {
   }
 
   const updated = db.update('schedules', id, {
-    batchId: req.body.batchId ?? existing.batchId,
-    subject: req.body.subject ?? existing.subject,
-    teacherId: req.body.teacherId ?? existing.teacherId,
-    day: req.body.day ?? existing.day,
-    startTime: req.body.startTime ?? existing.startTime,
-    endTime: req.body.endTime ?? existing.endTime,
-    room: req.body.room ?? existing.room,
+    batchId: req.body.batchId !== undefined ? String(req.body.batchId).trim() : existing.batchId,
+    subject: req.body.subject !== undefined ? String(req.body.subject).trim() || existing.subject : existing.subject,
+    teacherId: req.body.teacherId !== undefined ? String(req.body.teacherId).trim() : existing.teacherId,
+    day: req.body.day !== undefined ? String(req.body.day).trim() || existing.day : existing.day,
+    startTime: req.body.startTime !== undefined ? String(req.body.startTime).trim() : existing.startTime,
+    endTime: req.body.endTime !== undefined ? String(req.body.endTime).trim() : existing.endTime,
+    room: req.body.room !== undefined ? String(req.body.room).trim() : existing.room,
   });
 
   return res.json({ schedule: updated });

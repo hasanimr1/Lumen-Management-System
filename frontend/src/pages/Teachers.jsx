@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import {
   Plus,
   Phone,
-  Mail,
   Pencil,
   Trash2,
   GraduationCap,
@@ -35,7 +34,6 @@ export function Teachers() {
   const [form, setForm] = useState({
     name: '',
     phone: '',
-    email: '',
     subjects: '',
     status: 'Active',
   });
@@ -94,7 +92,7 @@ export function Teachers() {
 
   const openAdd = () => {
     setEditing(null);
-    setForm({ name: '', phone: '', email: '', subjects: '', status: 'Active' });
+    setForm({ name: '', phone: '', subjects: '', status: 'Active' });
     setModalOpen(true);
   };
 
@@ -103,7 +101,6 @@ export function Teachers() {
     setForm({
       name: teacher.name,
       phone: teacher.phone || '',
-      email: teacher.email || '',
       subjects: (teacher.subjects || []).join(', '),
       status: teacher.status || 'Active',
     });
@@ -286,12 +283,6 @@ export function Teachers() {
                     <Phone className="w-3.5 h-3.5 text-slate-400" />
                     <span>{teacher.phone}</span>
                   </p>
-                  {teacher.email && (
-                    <p className="flex items-center gap-2 truncate">
-                      <Mail className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                      <span className="truncate">{teacher.email}</span>
-                    </p>
-                  )}
                 </div>
 
                 <div className="pt-3 border-t border-[#E2E8F0] dark:border-slate-800">
@@ -402,23 +393,6 @@ export function Teachers() {
                 <option value="Inactive">Inactive</option>
               </select>
             </div>
-          </div>
-
-          <div>
-            <label
-              htmlFor="tch-email"
-              className="block text-sm font-display font-medium text-[#061B3F] dark:text-slate-200 mb-1.5"
-            >
-              Email
-            </label>
-            <input
-              id="tch-email"
-              type="email"
-              value={form.email}
-              onChange={(e) => setForm({ ...form, email: e.target.value })}
-              placeholder="teacher@lumenscholars.pk"
-              className="w-full px-3.5 py-2.5 text-sm border border-[#E2E8F0] rounded-lg focus:outline-none focus:border-[#0E8F96]"
-            />
           </div>
 
           <div>
