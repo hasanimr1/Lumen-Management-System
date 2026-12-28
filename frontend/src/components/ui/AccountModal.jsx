@@ -5,7 +5,7 @@ import { useAuth } from '../../context/AuthContext';
 import { Modal } from './Modal';
 import { Button } from './Button';
 
-export function AccountModal({ isOpen, onClose }) {
+export function AccountModal({ open, onClose }) {
   const { user, role } = useAuth();
   const isSuperAdmin = role === 'admin';
 
@@ -23,7 +23,7 @@ export function AccountModal({ isOpen, onClose }) {
   const [usersError, setUsersError] = useState('');
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!open) return;
     setCurrentPassword('');
     setNewPassword('');
     setConfirmPassword('');
@@ -39,7 +39,7 @@ export function AccountModal({ isOpen, onClose }) {
         .then((res) => setUsers(res.users || []))
         .catch((err) => setUsersError(err.message || 'Failed to load users'));
     }
-  }, [isOpen, isSuperAdmin]);
+  }, [open, isSuperAdmin]);
 
   const handleChangeOwnPassword = async (e) => {
     e.preventDefault();
@@ -84,7 +84,7 @@ export function AccountModal({ isOpen, onClose }) {
   };
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title="Account & Password Security" maxWidth="max-w-xl">
+    <Modal open={open} onClose={onClose} title="Account & Password Security" maxWidth="max-w-xl">
       <div className="space-y-6">
         <form onSubmit={handleChangeOwnPassword} className="space-y-3">
           <div className="flex items-center gap-2 text-sm font-display font-bold text-[#061B3F] dark:text-white">

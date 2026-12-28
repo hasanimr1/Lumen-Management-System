@@ -153,7 +153,7 @@ function AppShell() {
         {activePage === 'my-pay' && <MyPayHistory />}
       </PageContainer>
 
-      <AccountModal isOpen={accountOpen} onClose={() => setAccountOpen(false)} />
+      <AccountModal open={accountOpen} onClose={() => setAccountOpen(false)} />
 
       {canManageAcademy && (
         <>
